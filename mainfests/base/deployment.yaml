@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dockeeper-deployment
+  labels:
+    app: dockeeper
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dockeeper
+  template:
+    metadata:
+      labels:
+        app: dockeeper
+    spec:
+      containers:
+        - name: dockeeper-app
+          image: ppxnttt/dockeeper:v.0.9.0
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "256Mi"  # การันตี Memory 256 MiB
+              cpu: "100m"      # การันตี CPU 0.1 Core (100 millicores)
+            limits:
+              memory: "512Mi"  # ใช้ได้สูงสุด 512 MiB
+              cpu: "500m"      # ใช้ได้สูงสุด 0.5 Core (500 millicores)
+          # -----------------------------------------------
+          env:
+            # ใส่ Environment Variables ที่จำเป็น (เช่น Database Connection String)
+            - name: DATABASE_URL
+              value: "postgresql://user:pass@host:port/db"
